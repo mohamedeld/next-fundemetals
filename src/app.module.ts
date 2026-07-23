@@ -1,12 +1,20 @@
-import { Module } from '@nestjs/common';
+import { ClassSerializerInterceptor, Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { UserServices } from './user/user.services';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 
 @Module({
   imports: [UserModule],
   controllers: [AppController],
-  providers: [AppService, UserServices],
+  providers: [
+    AppService,
+    UserServices,
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: ClassSerializerInterceptor,
+    },
+  ],
 })
 export class AppModule {}

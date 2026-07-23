@@ -11,4 +11,6 @@ export class CreateUserDTO {
 
   @IsString()
   country: string;
+  @IsString()
+  password: string;
 }

@@ -1,5 +1,6 @@
 import {
   Body,
+  ClassSerializerInterceptor,
   Controller,
   Get,
   HttpCode,
@@ -7,12 +8,18 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  UseInterceptors,
   UsePipes,
   ValidationPipe,
 } from '@nestjs/common';
+import type { UserEntity } from './user.entity';
+
 import { CreateUserDTO } from './dtos/createUser.dto';
 import { UserServices } from './user.services';
+import { UserResponseDto } from './dtos/user-response.dto';
+
 @Controller('users')
+// @UseInterceptors(ClassSerializerInterceptor)
 @UsePipes(ValidationPipe)
 export class UserController {
   constructor(private readonly userService: UserServices) {}
@@ -28,8 +35,8 @@ export class UserController {
   @HttpCode(HttpStatus.CREATED)
   createUser(
     @Body(new ValidationPipe({ groups: ['create'] })) userData: CreateUserDTO,
-  ): string {
-    this.userService.createUsers(userData);
-    return 'Created User';
+  ): UserResponseDto {
+    const user = this.userService.createUsers(userData);
+    return new UserResponseDto(user);
   }
 }
