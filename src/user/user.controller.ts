@@ -8,6 +8,7 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  SetMetadata,
   UseInterceptors,
   UsePipes,
   ValidationPipe,
@@ -32,6 +33,7 @@ export class UserController {
     return this.userService.findByName(name);
   }
   @Post()
+  @SetMetadata('roles', ['admin', 'user'])
   @HttpCode(HttpStatus.CREATED)
   createUser(
     @Body(new ValidationPipe({ groups: ['create'] })) userData: CreateUserDTO,
